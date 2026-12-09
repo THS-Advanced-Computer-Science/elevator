@@ -13,50 +13,49 @@ public class Floor
 
     public Floor(int number)
     {
-        // TODO: store the number and create both buttons
+        this.number = number;
+        upButton = new CallButton();
+        downButton = new CallButton();
     }
 
     /** @return this floor's number (0 is the lobby) */
     public int getNumber()
     {
-        // TODO
-        return 0;
+        return number;
     }
 
     public void pressUp()
     {
-        // TODO
+        upButton.press();
     }
 
     public void pressDown()
     {
-        // TODO
+        downButton.press();
     }
 
     /** @return true if the up button is lit */
     public boolean isUpLit()
     {
-        // TODO
-        return false;
+        return upButton.isLit();
     }
 
     /** @return true if the down button is lit */
     public boolean isDownLit()
     {
-        // TODO
-        return false;
+        return downButton.isLit();
     }
 
     /** @return true if either button is lit */
     public boolean hasCall()
     {
-        // TODO
-        return false;
+        return isUpLit() || isDownLit();
     }
 
     /** An elevator opened its doors here: turn both buttons off. */
     public void clearButtons()
     {
-        // TODO
+        upButton.clear();
+        downButton.clear();
     }
 }
