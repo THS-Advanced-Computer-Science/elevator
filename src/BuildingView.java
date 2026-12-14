@@ -31,7 +31,14 @@ public class BuildingView
     {
         this.building = building;
         mouseWasDown = false;
-        // TODO: StdDraw.setCanvasSize, setXscale, setYscale, enableDoubleBuffering
+        int numFloors = building.getNumFloors();
+        int numShafts = building.getElevators().size();
+        double width = SHAFT_LEFT + numShafts * SHAFT_WIDTH + 0.2;
+        double height = numFloors + 1;
+        StdDraw.setCanvasSize((int) (width * 60), (int) (height * 60));
+        StdDraw.setXscale(0, width);
+        StdDraw.setYscale(0, height);
+        StdDraw.enableDoubleBuffering();
     }
 
     /**
@@ -43,7 +50,60 @@ public class BuildingView
      */
     public void draw()
     {
-        // TODO
+        StdDraw.clear(StdDraw.WHITE);
+
+        int numFloors = building.getNumFloors();
+        Floor[] floors = building.getFloors();
+        ArrayList<Elevator> elevators = building.getElevators();
+        double right = SHAFT_LEFT + elevators.size() * SHAFT_WIDTH;
+
+        for (int k = 0; k < numFloors; k++)
+        {
+            StdDraw.setPenColor(StdDraw.LIGHT_GRAY);
+            StdDraw.line(0, k, right, k);
+            StdDraw.setPenColor(StdDraw.BLACK);
+            StdDraw.text(0.5, k + 0.5, "" + k);
+
+            Floor floor = floors[k];
+            if (k < numFloors - 1)
+            {
+                drawButton(k + 0.7, true, floor.isUpLit());
+            }
+            if (k > 0)
+            {
+                drawButton(k + 0.3, false, floor.isDownLit());
+            }
+        }
+        StdDraw.setPenColor(StdDraw.LIGHT_GRAY);
+        StdDraw.line(0, numFloors, right, numFloors);
+
+        for (int i = 0; i < elevators.size(); i++)
+        {
+            Elevator e = elevators.get(i);
+            double cx = SHAFT_LEFT + i * SHAFT_WIDTH + SHAFT_WIDTH / 2;
+
+            StdDraw.setPenColor(StdDraw.GRAY);
+            StdDraw.rectangle(cx, numFloors / 2.0, SHAFT_WIDTH / 2 - 0.05, numFloors / 2.0);
+
+            StdDraw.setPenColor(StdDraw.ORANGE);
+            for (int k = 0; k < numFloors; k++)
+            {
+                if (e.hasStop(k))
+                {
+                    StdDraw.filledCircle(cx + SHAFT_WIDTH / 2 - 0.15, k + 0.5, 0.08);
+                }
+            }
+
+            drawCar(cx, e.getCurrentFloor() + 0.5, e.areDoorsOpen());
+
+            StdDraw.setPenColor(StdDraw.BLACK);
+            StdDraw.text(cx, numFloors + 0.2, "E" + e.getId());
+        }
+
+        StdDraw.setPenColor(StdDraw.BLACK);
+        StdDraw.text(right / 2, numFloors + 0.65, "Tick " + building.getTick());
+
+        StdDraw.show();
     }
 
     /**
@@ -54,7 +114,32 @@ public class BuildingView
      */
     public void handleClick(double x, double y)
     {
-        // TODO
+        int numFloors = building.getNumFloors();
+        if (y < 0 || y >= numFloors)
+        {
+            return;
+        }
+        int k = (int) y;
+
+        if (Math.abs(x - BUTTON_X) <= BUTTON_R)
+        {
+            if (y - k >= 0.5)
+            {
+                building.pressHallButton(k, Elevator.UP);
+            }
+            else
+            {
+                building.pressHallButton(k, Elevator.DOWN);
+            }
+        }
+        else if (x >= SHAFT_LEFT)
+        {
+            int i = (int) ((x - SHAFT_LEFT) / SHAFT_WIDTH);
+            if (i < building.getElevators().size())
+            {
+                building.pressCarButton(i, k);
+            }
+        }
     }
 
     /**
@@ -74,6 +159,54 @@ public class BuildingView
             }
             mouseWasDown = down;
             StdDraw.pause(10);
+        }
+    }
+
+    private void drawButton(double y, boolean up, boolean lit)
+    {
+        if (lit)
+        {
+            StdDraw.setPenColor(StdDraw.ORANGE);
+        }
+        else
+        {
+            StdDraw.setPenColor(StdDraw.LIGHT_GRAY);
+        }
+        StdDraw.filledCircle(BUTTON_X, y, BUTTON_R);
+        StdDraw.setPenColor(StdDraw.BLACK);
+        StdDraw.circle(BUTTON_X, y, BUTTON_R);
+
+        double s = 0.1;
+        if (up)
+        {
+            double[] xs = {BUTTON_X - s, BUTTON_X + s, BUTTON_X};
+            double[] ys = {y - 0.06, y - 0.06, y + 0.08};
+            StdDraw.filledPolygon(xs, ys);
+        }
+        else
+        {
+            double[] xs = {BUTTON_X - s, BUTTON_X + s, BUTTON_X};
+            double[] ys = {y + 0.06, y + 0.06, y - 0.08};
+            StdDraw.filledPolygon(xs, ys);
+        }
+    }
+
+    private void drawCar(double cx, double cy, boolean open)
+    {
+        double hw = SHAFT_WIDTH / 2 - 0.3;
+        double hh = 0.4;
+        StdDraw.setPenColor(StdDraw.DARK_GRAY);
+        if (open)
+        {
+            StdDraw.rectangle(cx, cy, hw, hh);
+            StdDraw.filledRectangle(cx - hw + 0.08, cy, 0.08, hh);
+            StdDraw.filledRectangle(cx + hw - 0.08, cy, 0.08, hh);
+        }
+        else
+        {
+            StdDraw.filledRectangle(cx, cy, hw, hh);
+            StdDraw.setPenColor(StdDraw.LIGHT_GRAY);
+            StdDraw.line(cx, cy - hh, cx, cy + hh);
         }
     }
 }

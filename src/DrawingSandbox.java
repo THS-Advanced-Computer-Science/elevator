@@ -14,6 +14,7 @@ public class DrawingSandbox
         StdDraw.enableDoubleBuffering();
 
         boolean wasDown = false;
+        boolean upLit = false;
         while (true)
         {
             StdDraw.clear(StdDraw.WHITE);
@@ -31,6 +32,26 @@ public class DrawingSandbox
             StdDraw.setPenColor(StdDraw.DARK_GRAY);
             StdDraw.filledRectangle(3.5, 4.5, 0.45, 0.4);   // center x, center y, half-width, half-height
 
+            StdDraw.setPenColor(StdDraw.DARK_GRAY);
+            StdDraw.rectangle(3.5, 2.5, 0.45, 0.4);
+            StdDraw.filledRectangle(3.13, 2.5, 0.08, 0.4);
+            StdDraw.filledRectangle(3.87, 2.5, 0.08, 0.4);
+
+            if (upLit)
+            {
+                StdDraw.setPenColor(StdDraw.ORANGE);
+            }
+            else
+            {
+                StdDraw.setPenColor(StdDraw.LIGHT_GRAY);
+            }
+            StdDraw.filledCircle(1.4, 7.7, 0.18);
+            StdDraw.setPenColor(StdDraw.BLACK);
+            StdDraw.circle(1.4, 7.7, 0.18);
+            double[] ax = {1.3, 1.5, 1.4};
+            double[] ay = {7.64, 7.64, 7.78};
+            StdDraw.filledPolygon(ax, ay);
+
             StdDraw.setPenColor(StdDraw.BLACK);
             StdDraw.text(2.5, numFloors + 0.5, "Sandbox -- click anywhere");
             StdDraw.show();
@@ -42,12 +63,15 @@ public class DrawingSandbox
                 double x = StdDraw.mouseX();
                 double y = StdDraw.mouseY();
                 System.out.println("click at x = " + x + ", y = " + y + "  -> floor " + (int) y);
+                double dx = x - 1.4;
+                double dy = y - 7.7;
+                if (Math.sqrt(dx * dx + dy * dy) <= 0.18)
+                {
+                    upLit = !upLit;
+                }
             }
             wasDown = down;
             StdDraw.pause(20);
-
-            // TODO: draw a lit "up" button on floor 7 and an open elevator on floor 2.
-            // TODO: make clicking on the up button turn it orange.
         }
     }
 }
