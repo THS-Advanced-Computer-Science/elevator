@@ -8,29 +8,28 @@
  */
 public class CallButton
 {
-    // TODO: instance variable(s)
+    private boolean lit;
 
     public CallButton()
     {
-        // TODO
+        lit = false;
     }
 
     /** Light the button. Pressing a button that is already lit does nothing new. */
     public void press()
     {
-        // TODO
+        lit = true;
     }
 
     /** Turn the light off. */
     public void clear()
     {
-        // TODO
+        lit = false;
     }
 
     /** @return true if the button is lit */
     public boolean isLit()
     {
-        // TODO
-        return false;
+        return lit;
     }
 }
