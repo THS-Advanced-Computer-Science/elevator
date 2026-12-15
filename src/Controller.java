@@ -27,7 +27,7 @@ public class Controller
 
     private static final boolean PARK_IDLE_ELEVATORS = true;
 
-    private static final int PARK_AFTER = 3;
+    private static final int PARK_AFTER = 20;
 
     private int[] callCount;
     private boolean[] wasLit;
