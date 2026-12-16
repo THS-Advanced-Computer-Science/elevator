@@ -12,12 +12,12 @@ public class ClickTester
         Building b = new Building(10, 2);
         BuildingView view = new BuildingView(b);
 
-        view.handleClick(1.4, 5.75);   // up button on floor 5
-        view.handleClick(1.4, 8.25);   // down button on floor 8
-        view.handleClick(1.4, 9.75);   // up button on the TOP floor -- should be ignored
-        view.handleClick(2.9, 3.5);    // inside shaft 1 at floor 3
-        view.handleClick(4.4, 6.5);    // inside shaft 2 at floor 6
-        view.handleClick(0.3, 2.5);    // on a floor number -- should do nothing
+        view.handleClick(BuildingView.BUTTON_X, 5.7);   // up button on floor 5
+        view.handleClick(BuildingView.BUTTON_X, 8.3);   // down button on floor 8
+        view.handleClick(BuildingView.BUTTON_X, 9.7);   // up button on the TOP floor -- should be ignored
+        view.handleClick(BuildingView.LEFT_PANEL_X, 3.5);
+        view.handleClick(BuildingView.RIGHT_PANEL_X, 6.5);
+        view.handleClick(BuildingView.LEFT_SHAFT_X, 2.5);
 
         System.out.println("Floor 5 up lit?   " + b.getFloors()[5].isUpLit() + "   (expected true)");
         System.out.println("Floor 8 down lit? " + b.getFloors()[8].isDownLit() + "   (expected true)");
